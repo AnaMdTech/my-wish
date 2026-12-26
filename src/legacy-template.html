@@ -1,0 +1,423 @@
+<!-- Animated Starlight Sky Background -->
+  <canvas id="starlight-canvas"></canvas>
+
+  <!-- Confetti & Sparkle FX Canvas -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Discreet Top-Left Switch Date Button (Returns to Lock Screen) -->
+  <button id="lock-return-btn" type="button" aria-label="Switch special date">
+    🔒 Dates
+  </button>
+
+  <!-- 1. Floating Top-Right Audio Control (Available After Unlock) -->
+  <button id="music-toggle" type="button" aria-label="Mute music" hidden>
+    🔊 Mute Music
+  </button>
+
+  <!-- ========================================================================
+       2. MIDNIGHT STARRY LOCK SCREEN (UNLOCKS TAHSAS 19 OR TAHSAS 21)
+       ======================================================================== -->
+  <section id="lock-screen" aria-label="Special date lock screen">
+    <div class="lock-card" id="lock-card">
+      <div class="heart-lock-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="url(#lockGrad)" />
+          <circle cx="12" cy="11" r="2.2" fill="#07030a" />
+          <path d="M12 12.5v3" stroke="#07030a" stroke-width="1.8" stroke-linecap="round" />
+          <defs>
+            <linearGradient id="lockGrad" x1="2" y1="3" x2="22" y2="21">
+              <stop offset="0%" stop-color="#fb7185" />
+              <stop offset="100%" stop-color="#fbbf24" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h1 class="lock-question">What date is today?</h1>
+      <p class="lock-subtitle">Enter our special Tahsas day (ታኅሣሥ) to unlock your surprise</p>
+      <div class="input-group">
+        <input
+          type="text"
+          id="date-input"
+          inputmode="text"
+          placeholder="Type the Tahsas date..."
+          autocomplete="off"
+        />
+        <button id="unlock-btn" type="button">Unlock Surprise ✨</button>
+      </div>
+      <p id="error-msg" role="alert">Not quite — try again! Hint: think of our special Tahsas days (19 or 21).</p>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       DESIGN 1: BIRTHDAY EXPERIENCE (TAHSAS 19 / ታኅሣሥ 19)
+       ======================================================================== -->
+  <main id="main-content">
+    <div class="container">
+
+      <!-- 3. HERO HEADER -->
+      <header class="hero">
+        <!-- <div class="hero-badge">Tahsas 19 • ታኅሣሥ 19 • Addis Ababa → Arba Minch</div> -->
+        <h1>Happy Birthday, My Love!</h1>
+        <p>505 km apart, zero distance between our hearts</p>
+      </header>
+
+      <!-- ====================================================================
+           4. SCROLL-TRIGGERED MAP JOURNEY (ADDIS ABABA -> ARBA MINCH)
+           ==================================================================== -->
+      <section class="luxury-card map-card" id="map-section" aria-label="Addis Ababa to Arba Minch map journey">
+        <!-- <div class="section-eyebrow">Great Rift Valley Love Flight</div> -->
+        <h2 class="section-title">Across the Miles to You</h2>
+        <p class="section-sub">My birthday wish flying straight from Addis Ababa to Arba Minch</p>
+
+        <!-- Live Distance Telemetry HUD -->
+        <!-- <div class="map-hud">
+          <div class="hud-city">
+            <span class="hud-label">Where I Am</span>
+            <span class="hud-name">Addis Ababa</span>
+          </div>
+          <div class="hud-distance" id="hud-distance-box">
+            <span id="distance-readout">505 km</span>
+          </div>
+          <div class="hud-city right">
+            <span class="hud-label">Where My Heart Is</span>
+            <span class="hud-name">Arba Minch ❤️</span>
+          </div>
+        </div> -->
+
+        <!-- Dark-Luxury Romantic SVG Map of Ethiopia's Great Rift Valley -->
+        <div class="map-viewport">
+          <svg id="ethiopia-map" viewBox="0 0 380 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized map from Addis Ababa through the Ethiopian Rift Valley to Arba Minch">
+            <defs>
+              <radialGradient id="mapGlow" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#07030a" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="routeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fbbf24" />
+                <stop offset="55%" stop-color="#fb7185" />
+                <stop offset="100%" stop-color="#f43f5e" />
+              </linearGradient>
+              <linearGradient id="lakeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.44" />
+                <stop offset="100%" stop-color="#818cf8" stop-opacity="0.22" />
+              </linearGradient>
+              <filter id="neonGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Soft Topographic Rings & Rift Escarpment -->
+            <rect width="380" height="420" fill="url(#mapGlow)" />
+            <g stroke="rgba(255,255,255,0.05)" stroke-width="1" fill="none">
+              <circle cx="190" cy="210" r="90" />
+              <circle cx="190" cy="210" r="155" />
+              <circle cx="190" cy="210" r="220" />
+              <path d="M 110 38 C 95 140, 80 240, 70 390" stroke="rgba(251, 191, 36, 0.08)" stroke-dasharray="4 6" />
+              <path d="M 282 55 C 260 150, 235 245, 210 395" stroke="rgba(251, 191, 36, 0.08)" stroke-dasharray="4 6" />
+            </g>
+
+            <!-- Glowing Rift Valley Lakes -->
+            <g id="rift-lakes">
+              <path d="M 218 142 C 228 136, 239 144, 236 156 C 232 166, 217 166, 214 156 C 212 149, 213 145, 218 142 Z" fill="url(#lakeGrad)" stroke="6rgba(125,211,252,0.45)" stroke-width="1" />
+              <text x="244" y="154" fill="rgba(255,241,242,0.48)" font-size="9" font-weight="500">Lake Ziway</text>
+
+              <path d="M 186 226 C 194 221, 202 228, 199 239 C 195 247, 184 246, 182 238 C 180 232, 182 228, 186 226 Z" fill="url(#lakeGrad)" stroke="rgba(125,211,252,0.45)" stroke-width="1" />
+              <text x="206" y="238" fill="rgba(255,241,242,0.48)" font-size="9" font-weight="500">Lake Hawassa</text>
+
+              <path d="M 164 292 C 178 286, 188 302, 182 325 C 176 342, 160 347, 152 337 C 145 326, 152 298, 164 292 Z" fill="url(#lakeGrad)" stroke="rgba(125,211,252,0.58)" stroke-width="1.2" filter="url(#neonGlow)" />
+              <text x="188" y="318" fill="rgba(186,230,253,0.78)" font-size="9.5" font-weight="600">Lake Abaya</text>
+
+              <path d="M 150 356 C 162 352, 170 364, 165 378 C 159 390, 143 389, 139 378 C 136 368, 141 359, 150 356 Z" fill="url(#lakeGrad)" stroke="rgba(125,211,252,0.58)" stroke-width="1.2" filter="url(#neonGlow)" />
+              <text x="172" y="376" fill="rgba(186,230,253,0.78)" font-size="9.5" font-weight="600">Lake Chamo</text>
+            </g>
+
+            <!-- Base Dashed Route Path -->
+            <path id="route-base" d="M 205 68 C 215 135, 172 188, 165 248 C 159 292, 138 318, 136 348" fill="none" stroke="rgba(255, 255, 255, 0.16)" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round" />
+
+            <!-- Illuminated Active Trail Path -->
+            <path id="route-trail" d="M 205 68 C 215 135, 172 188, 165 248 C 159 292, 138 318, 136 348" fill="none" stroke="url(#routeGrad)" stroke-width="3.6" stroke-linecap="round" filter="url(#neonGlow)" />
+
+            <!-- Dynamic Stardust Trail Group -->
+            <g id="map-stardust"></g>
+
+            <!-- NORTH PIN: ADDIS ABABA -->
+            <g transform="translate(205, 68)">
+              <circle r="11" fill="rgba(251, 191, 36, 0.25)" class="pin-pulse" />
+              <circle r="6" fill="#fbbf24" stroke="#fff1f2" stroke-width="2" />
+              <g transform="translate(14, -10)">
+                <rect x="0" y="-12" width="128" height="36" rx="10" fill="rgba(12, 4, 18, 0.88)" stroke="rgba(251, 191, 36, 0.45)" stroke-width="1" />
+                <text x="10" y="2" fill="#fde68a" font-size="10.5" font-weight="700">Addis Ababa</text>
+                <text x="10" y="16" fill="rgba(255,241,242,0.76)" font-size="9">Where I Am</text>
+              </g>
+            </g>
+
+            <!-- SOUTH PIN: ARBA MINCH -->
+            <g transform="translate(136, 348)">
+              <circle id="arrival-ring-1" r="14" fill="none" stroke="#fbbf24" stroke-width="2.5" class="arrival-ring" />
+              <circle id="arrival-ring-2" r="14" fill="none" stroke="#f43f5e" stroke-width="2" class="arrival-ring" />
+              <circle r="12" fill="rgba(244, 63, 94, 0.32)" class="pin-pulse" />
+              <circle r="7" fill="#f43f5e" stroke="#fde68a" stroke-width="2" />
+              <g transform="translate(-126, -18)">
+                <rect x="0" y="0" width="114" height="36" rx="10" fill="rgba(12, 4, 18, 0.9)" stroke="rgba(244, 63, 94, 0.55)" stroke-width="1" />
+                <text x="10" y="14" fill="#fecdd3" font-size="10.5" font-weight="700">Arba Minch ❤️</text>
+                <text x="10" y="28" fill="rgba(255,241,242,0.76)" font-size="9">Where My Heart Is</text>
+              </g>
+              <g id="arrival-badge" class="arrival-badge" transform="translate(0, -34)">
+                <rect x="-44" y="-13" width="88" height="24" rx="12" fill="url(#routeGrad)" stroke="#fde68a" stroke-width="1.2" filter="url(#neonGlow)" />
+                <text x="0" y="3" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">HBD ❤️ 🎂</text>
+              </g>
+            </g>
+
+            <!-- The traveling heart repeats the journey after a brief arrival pause. -->
+            <g id="traveling-heart" transform="translate(205, 68)" filter="url(#neonGlow)">
+              <circle r="18" fill="rgba(244, 63, 94, 0.22)" />
+              <path d="M 0 15 C -3 12 -14 4 -14 -4 C -14 -12 -4 -14 0 -7 C 4 -14 14 -12 14 -4 C 14 4 3 12 0 15 Z" fill="#f43f5e" stroke="#fde68a" stroke-width="1.8" />
+            </g>
+          </svg>
+        </div>
+
+        <p id="map-arrival-caption" class="map-arrival-caption">
+          From Addis Ababa to Arba Minch — every heartbeat travels to you.
+        </p>
+
+      </section>
+
+      <!-- ====================================================================
+           5. WAX-SEALED AMHARIC BIRTHDAY LETTER
+           ==================================================================== -->
+      <section class="luxury-card letter-card" aria-label="Amharic birthday letter">
+        <span class="corner-flourish corner-tl" aria-hidden="true"></span>
+        <span class="corner-flourish corner-tr" aria-hidden="true"></span>
+        <span class="corner-flourish corner-bl" aria-hidden="true"></span>
+        <span class="corner-flourish corner-br" aria-hidden="true"></span>
+
+        <!-- Interactive Wax Seal Cover -->
+        <div class="letter-seal-cover" id="letter-seal-cover">
+          <button class="wax-seal-btn" id="open-letter-btn" type="button" aria-label="Tap to open my letter">
+            💌
+          </button>
+          <p class="wax-prompt">Tap to Open My Letter ❤️</p>
+          <p class="wax-hint">የልደት መልካም ምኞት</p>
+        </div>
+
+        <!-- Exact Verbatim Amharic Letter -->
+        <div class="letter-content" id="letter-content">
+          <h2 class="letter-heading">የልደት መልካም ምኞት</h2>
+          <div class="letter-body">
+            <p class="greeting">ውዴ እንኳን ተወለድሽ! 🎂❤️</p>
+            <p>
+              ባለፈው ዓመት በዚህ ቀን አብረን ሆነን ልደትሽን ስናከብር የነበረው ደስታ ዛሬም ድረስ በልቤ ውስጥ አለ።
+              ዛሬ በሕይወት አጋጣሚ ምክንያት አጠገብሽ ሆኜ ማክበር ባልችልም፣ በልቤ ግን ሁሌም ካንቺ ጋር ነኝ።
+            </p>
+            <p>
+              ላንቺ ያለኝ ፍቅርና ናፍቆት እንዲሁም የልደትሽ ደስታ ተደምሮ ልዩ ስሜት ውስጥ ከቶኛል።
+              ርቀት ቢለየንም መልካም ምኞቴ ሁሌም ይከተልሻል። አዲሱ የሕይወት ዘመንሽ የሰላም፣ የጤና እና የስኬት እንዲሆንልሽ ከልቤ እመኛለሁ።
+            </p>
+            <p class="signoff">መልካም ልደት የኔ ፍቅር!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           6. CENTERPIECE: 3D DANCING COUPLE + 4 ORBITING MEMORIES (THREE.JS)
+           ==================================================================== -->
+      <section class="luxury-card stage-card" id="memories-section" aria-label="Dancing couple with waist-level orbiting memories">
+        <div class="section-eyebrow">Enchanted 3D Music Box</div>
+        <h2 class="section-title">Dancing Together Under Our Memories</h2>
+        <p class="section-sub">A slow dance, with our favorite memories circling gently at waist height</p>
+
+        <div class="webgl-stage-wrap" id="webgl-stage-wrap">
+          <canvas id="three-canvas"></canvas>
+          <div class="webgl-fallback" id="webgl-fallback">
+            3D isn't available in this browser. Add photos to public/photos/birthday/ to personalize this keepsake.
+          </div>
+          <div class="stage-hint">Your photos circle beside you • Drag to look around • Tap a photo to view it</div>
+        </div>
+      </section>
+
+      <!-- 7. CLEAN POETIC ENDING -->
+      <div class="closing-divider" aria-hidden="true">
+        <span class="line"></span>
+        <span>✨ ❤️ ✨</span>
+        <span class="line"></span>
+      </div>
+
+      <!-- <footer>Tahsas 19 • Addis Ababa ♥ Arba Minch • Made with love for you ❤️</footer> -->
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       DESIGN 2: ANNIVERSARY EXPERIENCE (TAHSAS 21 / ታኅሣሥ 21)
+       ======================================================================== -->
+  <main id="anniversary-content" aria-label="Tahsas 21 Anniversary Celebration">
+    <div class="container">
+
+      <!-- A1. ANNIVERSARY HERO -->
+      <header class="anniv-hero">
+        <div class="anniv-badge">Tahsas 21 • ታኅሣሥ 21 • Our Anniversary</div>
+        <svg class="anniv-rings-emblem" viewBox="0 0 84 48" fill="none" aria-hidden="true">
+          <circle cx="30" cy="24" r="16" stroke="url(#ringG1)" stroke-width="3.2" />
+          <circle cx="54" cy="24" r="16" stroke="url(#ringG2)" stroke-width="3.2" />
+          <path d="M42 12 L44.5 17 L50 17.5 L45.8 21 L47 26.2 L42 23.4 L37 26.2 L38.2 21 L34 17.5 L39.5 17 Z" fill="#fef3c7" />
+          <defs>
+            <linearGradient id="ringG1" x1="14" y1="8" x2="46" y2="40">
+              <stop offset="0%" stop-color="#f5d380" />
+              <stop offset="100%" stop-color="#7dd3fc" />
+            </linearGradient>
+            <linearGradient id="ringG2" x1="38" y1="8" x2="70" y2="40">
+              <stop offset="0%" stop-color="#7dd3fc" />
+              <stop offset="100%" stop-color="#f5d380" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <h1>Happy Anniversary, My Forever</h1>
+        <p>From Tahsas 21 until the end of time — every mile only makes my love for you deeper.</p>
+      </header>
+
+      <!-- A2. OUR SHARED SKY — AN INTERACTIVE JOURNEY OF PROMISES -->
+      <section class="luxury-card anniv-card" aria-label="Interactive constellation of anniversary promises">
+        <div class="anniv-eyebrow">Two Cities • One Shared Sky</div>
+        <h2 class="section-title">The Miles Between Us, Written in Starlight</h2>
+        <p class="section-sub">Follow our constellation from Addis Ababa to Arba Minch. Tap a star to uncover a promise.</p>
+
+        <div class="constellation-wrap" id="constellation-wrap">
+          <canvas id="constellation-canvas"></canvas>
+        </div>
+
+        <div class="promise-readout" aria-live="polite">
+          <span id="promise-star-label">Starlight Guide</span>
+          <p id="promise-star-text">Tap any golden star above to reveal a promise ✨</p>
+        </div>
+      </section>
+
+      <!-- A3. OUR SEALED ANNIVERSARY LETTER -->
+      <section class="luxury-card anniv-card" aria-label="Anniversary love letter">
+        <span class="corner-flourish corner-tl" aria-hidden="true"></span>
+        <span class="corner-flourish corner-tr" aria-hidden="true"></span>
+        <span class="corner-flourish corner-bl" aria-hidden="true"></span>
+        <span class="corner-flourish corner-br" aria-hidden="true"></span>
+
+        <div class="letter-seal-cover" id="anniv-seal-cover">
+          <button class="anniv-seal-btn" id="open-anniv-letter-btn" type="button" aria-label="Tap to open anniversary letter">
+            💍
+          </button>
+          <p class="wax-prompt">A Letter for My Forever</p>
+          <p class="wax-hint">ታኅሣሥ 21 • የፍቅራችን ዓመት</p>
+        </div>
+
+        <div class="letter-content" id="anniv-letter-content">
+          <h2 class="letter-heading">የፍቅራችን ዓመት መልካም ምኞት 💍</h2>
+          <div class="letter-body">
+            <p class="greeting">የኔ ፍቅር እንኳን ለታኅሣሥ 21 አደረሰን! 💍✨</p>
+            <p>
+              ከአንቺ ጋር ያሳለፍኩት እያንዳንዱ ቀን ለሕይወቴ ትልቅ ስጦታ ነው። ከልደትሽ ሁለት ቀን በኋላ የፍቅራችንን ዓመት ስናከብር፣
+              ልቤ በምስጋና እና በናፍቆት ይሞላል።
+            </p>
+            <p>
+              አዲስ አበባ እና አርባ ምንጭ በርቀት ቢለዩንም፣ ፍቅራችን ግን ከጊዜ ወደ ጊዜ እየጠነከረ እና እያበበ ነው።
+              በሳቅሽ ውስጥ ሰላሜን፣ በፍቅርሽ ውስጥ ቤቴን አግኝቻለሁ። ዛሬም፣ ነገም፣ ሁሌም ምርጫዬ አንቺ ነሽ።
+            </p>
+            <p class="signoff">መልካም አኒቨርሰሪ የኔ ሁሌም! ❤️</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- A4. CINEMA OF US — OUR ANNIVERSARY MEMORY REELS -->
+      <section class="luxury-card anniv-card" aria-label="Anniversary video memories">
+        <div class="anniv-eyebrow">The Cinema of Us • Private Screening</div>
+        <h2 class="section-title">Our Story in Motion</h2>
+        <p class="section-sub">Begin with our little motion film, then add the real moments you want to keep close.</p>
+
+        <div class="cinema-frame">
+          <!-- Real HTML5 Video Element (plays local MP4s or uploaded phone/PC videos) -->
+          <video id="anniv-video-player" playsinline controls preload="metadata"></video>
+
+          <!-- Automatic Romantic Ken-Burns Motion Film Canvas (runs when no MP4 is loaded yet) -->
+          <canvas id="anniv-film-canvas"></canvas>
+
+          <div class="cinema-overlay-bar" id="cinema-overlay-bar">
+            <div class="cinema-now-playing">
+              <span class="cinema-reel-tag" id="cinema-reel-tag">Now Playing • Motion Film</span>
+              <span id="cinema-reel-title">Reel 1 — Our Story in Motion ✨</span>
+            </div>
+            <button id="film-play-toggle" class="cinema-play-mini" type="button">⏸ Pause</button>
+          </div>
+        </div>
+
+        <!-- Selectable Video Reels -->
+        <div class="reel-strip" id="reel-strip" role="tablist" aria-label="Anniversary video reels">
+          <button class="reel-chip active" data-reel="0" type="button">
+            <span class="reel-icon">🎞️</span>
+            <span class="reel-name">Our Motion Film</span>
+          </button>
+          <button class="reel-chip" data-reel="1" type="button">
+            <span class="reel-icon">💫</span>
+            <span class="reel-name">Little Moments</span>
+          </button>
+          <button class="reel-chip" data-reel="2" type="button">
+            <span class="reel-icon">💍</span>
+            <span class="reel-name">Always Us</span>
+          </button>
+        </div>
+
+        <!-- Load Real Videos from Phone / PC -->
+        <div class="cinema-actions">
+          <input type="file" id="anniv-video-input" class="hidden-file-input" multiple accept="video/*" />
+          <button id="load-videos-btn" class="btn-anniv-gold" type="button">🎬 Preview Videos from Device</button>
+        </div>
+      </section>
+
+      <!-- A5. THE CHAPTERS WE KEEP WRITING -->
+      <section class="luxury-card anniv-card" aria-label="Our love timeline">
+        <div class="anniv-eyebrow">Chapters Written in Starlight</div>
+        <h2 class="section-title">Every Step, Still Choosing You</h2>
+        <p class="section-sub">A few chapters in our story—and all the beautiful ones still ahead.</p>
+
+        <div class="timeline-list">
+          <article class="timeline-item">
+            <div class="timeline-date">Tahsas 21 • The Beginning</div>
+            <h3 class="timeline-title">The Day "Me & You" Became "Us"</h3>
+            <p class="timeline-desc">The moment our hearts chose each other and turned ordinary days into the warmest story of my life.</p>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">Tahsas 19 → 21 • Our Golden Week</div>
+            <h3 class="timeline-title">Two Celebrations, One Endless Love</h3>
+            <p class="timeline-desc">First celebrating the day you were born into this world, and two days later celebrating the day you became mine.</p>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">Addis Ababa ↔ Arba Minch</div>
+            <h3 class="timeline-title">Stronger Than 505 Kilometers</h3>
+            <p class="timeline-desc">Even when cities separate our hands, every laugh on the phone and every prayer at night keeps us side by side.</p>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">Today & Forever</div>
+            <h3 class="timeline-title">Still Choosing You, Always</h3>
+            <p class="timeline-desc">Here is to every anniversary still waiting for us — more videos, more dances, and a lifetime hand in hand.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- A6. CLEAN POETIC ANNIVERSARY FOOTER -->
+      <div class="closing-divider" aria-hidden="true">
+        <span class="line"></span>
+        <span>✨ 💍 ✨</span>
+        <span class="line"></span>
+      </div>
+
+      <footer>Tahsas 21 • Forever Yours — Addis Ababa ♥ Arba Minch ✨</footer>
+    </div>
+  </main>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Full memory view">
+    <button id="lightbox-close" type="button" aria-label="Close">&times;</button>
+    <img id="lightbox-img" src="" alt="Full view memory" />
+    <div id="lightbox-caption"></div>
+  </div>
