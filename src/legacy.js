@@ -33,27 +33,15 @@ import * as THREE from 'three';
     const ANNIVERSARY_MEMORIES = [
       {
         id: 0,
-        sources: ["/photos/anniversary/memory-01.jpg"],
+        sources: ["/photos/anniversary/IMG_20261226_193035_448.jpg"],
         caption: "Anniversary Memory 01",
         theme: ["#14284c", "#080f22", "#7dd3fc"]
       },
       {
         id: 1,
-        sources: ["/photos/anniversary/memory-02.jpg"],
+        sources: ["/photos/anniversary/IMG_20261226_193047_723.JPG"],
         caption: "Anniversary Memory 02",
         theme: ["#253050", "#0c1326", "#f5d380"]
-      },
-      {
-        id: 2,
-        sources: ["/photos/anniversary/memory-03.jpg"],
-        caption: "Anniversary Memory 03",
-        theme: ["#3a1735", "#12091b", "#fda4af"]
-      },
-      {
-        id: 3,
-        sources: ["/photos/anniversary/memory-04.jpg"],
-        caption: "Anniversary Memory 04",
-        theme: ["#173242", "#07131c", "#a5f3fc"]
       }
     ];
 
@@ -490,7 +478,7 @@ import * as THREE from 'three';
     });
 
     /* ========================================================================
-       5. SCROLL-TRIGGERED MAP JOURNEY (ADDIS ABABA -> ARBA MINCH)
+       5. SCROLL-TRIGGERED MAP JOURNEY (CIRO ASEBE -> HAWASSA)
        ======================================================================== */
     const mapSection = document.getElementById('map-section');
     const routeTrail = document.getElementById('route-trail');
@@ -541,7 +529,7 @@ import * as THREE from 'three';
       arrivalRing1.classList.remove('burst');
       arrivalRing2.classList.remove('burst');
       mapArrivalCaption.classList.remove('visible');
-      if (distanceReadout) distanceReadout.textContent = '505 km';
+      if (distanceReadout) distanceReadout.textContent = 'Ciro Asebe → Hawassa';
 
       const travelDuration = 3600;
       const arrivalPause = 900;
@@ -583,11 +571,6 @@ import * as THREE from 'three';
           lastSparkleTime = now;
         }
 
-        const kmLeft = Math.max(0, Math.round(505 * (1 - t)));
-        if (distanceReadout) {
-          distanceReadout.textContent = kmLeft > 0 ? `${kmLeft} km` : '0 km • Right in Your Heart ❤️';
-        }
-
         if (cycleTime >= travelDuration && !arrivalShown) {
           if (hudDistanceBox) hudDistanceBox.classList.add('arrived');
           arrivalBadge.classList.add('show');
@@ -603,6 +586,25 @@ import * as THREE from 'three';
 
       mapAnimId = requestAnimationFrame(step);
     }
+
+    /* ========================================================================
+       5. BIRTHDAY GIFT REVEAL
+       ======================================================================== */
+    const openGiftBtn = document.getElementById('open-gift-btn');
+    const giftCover = document.getElementById('gift-cover');
+    const giftReveal = document.getElementById('gift-reveal');
+    const giftRevealTitle = giftReveal.querySelector('.gift-reveal-title');
+
+    openGiftBtn.addEventListener('click', () => {
+      giftCover.classList.add('hidden');
+      giftReveal.classList.add('open');
+      giftReveal.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(() => {
+        giftReveal.classList.add('revealed');
+        giftRevealTitle.focus();
+      });
+      spawnHearts(10);
+    });
 
     /* ========================================================================
        6. WAX-SEALED AMHARIC LETTER REVEAL
@@ -1833,13 +1835,13 @@ import * as THREE from 'three';
         title: 'Reel 1 — Our Story in Motion ✨',
         shortName: 'Our Motion Film',
         icon: '🎞️',
-        candidates: ['anniversary1.mp4', 'video1.mp4', 'our_video1.mp4'],
+        candidates: ['/photos/anniversary/VID_20261226_193019_422.mp4', 'anniversary1.mp4', 'video1.mp4', 'our_video1.mp4'],
         customUrl: null,
         filmTheme: 'gold',
         subtitles: [
           'Tahsas 21 — The day my favorite forever began 💍',
           'Every smile of yours lights up my whole world ✨',
-          'Addis Ababa to Arba Minch — one heartbeat ❤️',
+          'Somalia to Arba Minch — one heartbeat ❤️',
           'Still falling for you more every single day 💛'
         ]
       },
@@ -1847,7 +1849,7 @@ import * as THREE from 'three';
         title: 'Reel 2 — Little Moments, Big Love 💫',
         shortName: 'Little Moments',
         icon: '💫',
-        candidates: ['anniversary2.mp4', 'video2.mp4', 'our_video2.mp4'],
+        candidates: ['/photos/anniversary/VID_20261226_193050_639.mp4', 'anniversary2.mp4', 'video2.mp4', 'our_video2.mp4'],
         customUrl: null,
         filmTheme: 'sapphire',
         subtitles: [
@@ -1861,14 +1863,14 @@ import * as THREE from 'three';
         title: 'Reel 3 — Always Us 💍',
         shortName: 'Always Us',
         icon: '💍',
-        candidates: ['anniversary3.mp4', 'video3.mp4', 'our_video3.mp4'],
+        candidates: ['/photos/anniversary/IMG_7659.MOV', 'anniversary3.mp4', 'video3.mp4', 'our_video3.mp4'],
         customUrl: null,
         filmTheme: 'rose',
         subtitles: [
           'From Tahsas 19 to Tahsas 21 — our sacred week ❤️',
           'Thank you for being my peace and my joy 🌹',
           'Counting the days until I hold you again 💫',
-          'Forever yours, Addis Ababa ♥ Arba Minch ✨'
+          'Forever yours, Somalia ♥ Arba Minch ✨'
         ]
       }
     ];
@@ -2143,9 +2145,9 @@ import * as THREE from 'three';
       spawnAnniversarySparkles(12);
     });
 
-    // Interactive Constellation of Promises (Addis Ababa <-> Arba Minch Star Map)
+    // Interactive Constellation of Promises (Somalia <-> Arba Minch Star Map)
     const PROMISE_STARS = [
-      { nx: 0.16, ny: 0.30, label: 'Star I • Addis Ababa', text: '"No matter how busy life gets, my thoughts always return to you first."' },
+      { nx: 0.16, ny: 0.30, label: 'Star I • Somalia', text: '"No matter how busy life gets, my thoughts always return to you first."' },
       { nx: 0.32, ny: 0.56, label: 'Star II • Patience', text: '"Every kilometer between us is only teaching us how unbreakable we are."' },
       { nx: 0.48, ny: 0.28, label: 'Star III • Laughter', text: '"I promise to always protect your smile and be your safe place."' },
       { nx: 0.64, ny: 0.62, label: 'Star IV • Devotion', text: '"Tahsas 21 is my favorite day — because choosing you changed my life."' },
@@ -2255,7 +2257,7 @@ import * as THREE from 'three';
       constellationCtx.font = `600 ${fontPx}px "Plus Jakarta Sans", sans-serif`;
       constellationCtx.fillStyle = 'rgba(245, 211, 128, 0.85)';
       constellationCtx.textAlign = 'center';
-      constellationCtx.fillText('Addis Ababa', PROMISE_STARS[0].nx * w, PROMISE_STARS[0].ny * h + 28);
+      constellationCtx.fillText('Somalia', PROMISE_STARS[0].nx * w, PROMISE_STARS[0].ny * h + 28);
       constellationCtx.fillText('Arba Minch ❤️', PROMISE_STARS[4].nx * w, PROMISE_STARS[4].ny * h + 28);
     }
 

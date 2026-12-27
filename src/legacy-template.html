@@ -56,37 +56,37 @@
 
       <!-- 3. HERO HEADER -->
       <header class="hero">
-        <!-- <div class="hero-badge">Tahsas 19 • ታኅሣሥ 19 • Addis Ababa → Arba Minch</div> -->
+        <!-- <div class="hero-badge">Tahsas 19 • ታኅሣሥ 19 • Ciro Asebe → Hawassa</div> -->
         <h1>Happy Birthday, My Love!</h1>
-        <p>505 km apart, zero distance between our hearts</p>
+        <p>Miles apart, zero distance between our hearts</p>
       </header>
 
       <!-- ====================================================================
-           4. SCROLL-TRIGGERED MAP JOURNEY (ADDIS ABABA -> ARBA MINCH)
+           4. SCROLL-TRIGGERED MAP JOURNEY (CIRO ASEBE -> HAWASSA)
            ==================================================================== -->
-      <section class="luxury-card map-card" id="map-section" aria-label="Addis Ababa to Arba Minch map journey">
+      <section class="luxury-card map-card" id="map-section" aria-label="Ciro Asebe to Hawassa birthday journey">
         <!-- <div class="section-eyebrow">Great Rift Valley Love Flight</div> -->
         <h2 class="section-title">Across the Miles to You</h2>
-        <p class="section-sub">My birthday wish flying straight from Addis Ababa to Arba Minch</p>
+        <p class="section-sub">My birthday wish flying straight from Ciro Asebe to Hawassa</p>
 
         <!-- Live Distance Telemetry HUD -->
         <!-- <div class="map-hud">
           <div class="hud-city">
             <span class="hud-label">Where I Am</span>
-            <span class="hud-name">Addis Ababa</span>
+            <span class="hud-name">Ciro Asebe</span>
           </div>
           <div class="hud-distance" id="hud-distance-box">
-            <span id="distance-readout">505 km</span>
+            <span id="distance-readout">Ciro Asebe → Hawassa</span>
           </div>
           <div class="hud-city right">
             <span class="hud-label">Where My Heart Is</span>
-            <span class="hud-name">Arba Minch ❤️</span>
+            <span class="hud-name">Hawassa ❤️</span>
           </div>
         </div> -->
 
         <!-- Dark-Luxury Romantic SVG Map of Ethiopia's Great Rift Valley -->
         <div class="map-viewport">
-          <svg id="ethiopia-map" viewBox="0 0 380 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized map from Addis Ababa through the Ethiopian Rift Valley to Arba Minch">
+          <svg id="ethiopia-map" viewBox="0 0 380 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized map from Ciro Asebe to Hawassa in Ethiopia">
             <defs>
               <radialGradient id="mapGlow" cx="50%" cy="50%" r="55%">
                 <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.16" />
@@ -128,42 +128,37 @@
               <path d="M 186 226 C 194 221, 202 228, 199 239 C 195 247, 184 246, 182 238 C 180 232, 182 228, 186 226 Z" fill="url(#lakeGrad)" stroke="rgba(125,211,252,0.45)" stroke-width="1" />
               <text x="206" y="238" fill="rgba(255,241,242,0.48)" font-size="9" font-weight="500">Lake Hawassa</text>
 
-              <path d="M 164 292 C 178 286, 188 302, 182 325 C 176 342, 160 347, 152 337 C 145 326, 152 298, 164 292 Z" fill="url(#lakeGrad)" stroke="rgba(125,211,252,0.58)" stroke-width="1.2" filter="url(#neonGlow)" />
-              <text x="188" y="318" fill="rgba(186,230,253,0.78)" font-size="9.5" font-weight="600">Lake Abaya</text>
-
-              <path d="M 150 356 C 162 352, 170 364, 165 378 C 159 390, 143 389, 139 378 C 136 368, 141 359, 150 356 Z" fill="url(#lakeGrad)" stroke="rgba(125,211,252,0.58)" stroke-width="1.2" filter="url(#neonGlow)" />
-              <text x="172" y="376" fill="rgba(186,230,253,0.78)" font-size="9.5" font-weight="600">Lake Chamo</text>
             </g>
 
             <!-- Base Dashed Route Path -->
-            <path id="route-base" d="M 205 68 C 215 135, 172 188, 165 248 C 159 292, 138 318, 136 348" fill="none" stroke="rgba(255, 255, 255, 0.16)" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round" />
+            <path id="route-base" d="M 205 68 C 215 135, 172 188, 170 240" fill="none" stroke="rgba(255, 255, 255, 0.16)" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round" />
 
             <!-- Illuminated Active Trail Path -->
-            <path id="route-trail" d="M 205 68 C 215 135, 172 188, 165 248 C 159 292, 138 318, 136 348" fill="none" stroke="url(#routeGrad)" stroke-width="3.6" stroke-linecap="round" filter="url(#neonGlow)" />
+            <path id="route-trail" d="M 205 68 C 215 135, 172 188, 170 240" fill="none" stroke="url(#routeGrad)" stroke-width="3.6" stroke-linecap="round" filter="url(#neonGlow)" />
 
             <!-- Dynamic Stardust Trail Group -->
             <g id="map-stardust"></g>
 
-            <!-- NORTH PIN: ADDIS ABABA -->
+            <!-- NORTH PIN: CIRO ASEBE -->
             <g transform="translate(205, 68)">
               <circle r="11" fill="rgba(251, 191, 36, 0.25)" class="pin-pulse" />
               <circle r="6" fill="#fbbf24" stroke="#fff1f2" stroke-width="2" />
               <g transform="translate(14, -10)">
                 <rect x="0" y="-12" width="128" height="36" rx="10" fill="rgba(12, 4, 18, 0.88)" stroke="rgba(251, 191, 36, 0.45)" stroke-width="1" />
-                <text x="10" y="2" fill="#fde68a" font-size="10.5" font-weight="700">Addis Ababa</text>
+                <text x="10" y="2" fill="#fde68a" font-size="10.5" font-weight="700">Ciro Asebe</text>
                 <text x="10" y="16" fill="rgba(255,241,242,0.76)" font-size="9">Where I Am</text>
               </g>
             </g>
 
-            <!-- SOUTH PIN: ARBA MINCH -->
-            <g transform="translate(136, 348)">
+            <!-- DESTINATION PIN: HAWASSA -->
+            <g transform="translate(170, 240)">
               <circle id="arrival-ring-1" r="14" fill="none" stroke="#fbbf24" stroke-width="2.5" class="arrival-ring" />
               <circle id="arrival-ring-2" r="14" fill="none" stroke="#f43f5e" stroke-width="2" class="arrival-ring" />
               <circle r="12" fill="rgba(244, 63, 94, 0.32)" class="pin-pulse" />
               <circle r="7" fill="#f43f5e" stroke="#fde68a" stroke-width="2" />
               <g transform="translate(-126, -18)">
                 <rect x="0" y="0" width="114" height="36" rx="10" fill="rgba(12, 4, 18, 0.9)" stroke="rgba(244, 63, 94, 0.55)" stroke-width="1" />
-                <text x="10" y="14" fill="#fecdd3" font-size="10.5" font-weight="700">Arba Minch ❤️</text>
+                <text x="10" y="14" fill="#fecdd3" font-size="10.5" font-weight="700">Hawassa ❤️</text>
                 <text x="10" y="28" fill="rgba(255,241,242,0.76)" font-size="9">Where My Heart Is</text>
               </g>
               <g id="arrival-badge" class="arrival-badge" transform="translate(0, -34)">
@@ -181,7 +176,7 @@
         </div>
 
         <p id="map-arrival-caption" class="map-arrival-caption">
-          From Addis Ababa to Arba Minch — every heartbeat travels to you.
+          From Ciro Asebe to Hawassa — every heartbeat travels to you.
         </p>
 
       </section>
@@ -246,7 +241,22 @@
         <span class="line"></span>
       </div>
 
-      <!-- <footer>Tahsas 19 • Addis Ababa ♥ Arba Minch • Made with love for you ❤️</footer> -->
+      <!-- <footer>Tahsas 19 • Ciro Asebe ♥ Hawassa • Made with love for you ❤️</footer> -->
+
+      <!-- 8. FINAL BIRTHDAY PRESENT -->
+      <section class="luxury-card gift-card" aria-labelledby="gift-title">
+        <h2 class="section-title" id="gift-title">A Little Present for You</h2>
+        <div class="gift-cover" id="gift-cover">
+          <p class="gift-note">This present is from me, with all my love. I love you with all my heart. ❤️</p>
+          <button class="gift-open-btn" id="open-gift-btn" type="button" aria-label="Open your birthday present" aria-controls="gift-reveal">
+            🎁 <span>Open your present</span>
+          </button>
+        </div>
+        <div class="gift-reveal" id="gift-reveal" aria-live="polite" aria-hidden="true">
+          <h3 class="gift-reveal-title" tabindex="-1">A gift, just for you ❤️</h3>
+          <img src="/photos/birthday/gift-image.png" alt="Your birthday present" />
+        </div>
+      </section>
     </div>
   </main>
 
@@ -280,9 +290,9 @@
 
       <!-- A2. OUR SHARED SKY — AN INTERACTIVE JOURNEY OF PROMISES -->
       <section class="luxury-card anniv-card" aria-label="Interactive constellation of anniversary promises">
-        <div class="anniv-eyebrow">Two Cities • One Shared Sky</div>
+        <div class="anniv-eyebrow">Two Places • One Shared Sky</div>
         <h2 class="section-title">The Miles Between Us, Written in Starlight</h2>
-        <p class="section-sub">Follow our constellation from Addis Ababa to Arba Minch. Tap a star to uncover a promise.</p>
+        <p class="section-sub">Follow our constellation from Somalia to Arba Minch. Tap a star to uncover a promise.</p>
 
         <div class="constellation-wrap" id="constellation-wrap">
           <canvas id="constellation-canvas"></canvas>
@@ -318,7 +328,7 @@
               ልቤ በምስጋና እና በናፍቆት ይሞላል።
             </p>
             <p>
-              አዲስ አበባ እና አርባ ምንጭ በርቀት ቢለዩንም፣ ፍቅራችን ግን ከጊዜ ወደ ጊዜ እየጠነከረ እና እያበበ ነው።
+              ሶማሊያ እና አርባ ምንጭ በርቀት ቢለዩንም፣ ፍቅራችን ግን ከጊዜ ወደ ጊዜ እየጠነከረ እና እያበበ ነው።
               በሳቅሽ ውስጥ ሰላሜን፣ በፍቅርሽ ውስጥ ቤቴን አግኝቻለሁ። ዛሬም፣ ነገም፣ ሁሌም ምርጫዬ አንቺ ነሽ።
             </p>
             <p class="signoff">መልካም አኒቨርሰሪ የኔ ሁሌም! ❤️</p>
@@ -330,7 +340,7 @@
       <section class="luxury-card anniv-card" aria-label="Anniversary video memories">
         <div class="anniv-eyebrow">The Cinema of Us • Private Screening</div>
         <h2 class="section-title">Our Story in Motion</h2>
-        <p class="section-sub">Begin with our little motion film, then add the real moments you want to keep close.</p>
+        <p class="section-sub">Watch our shared videos, or relive our photos together in a little motion film.</p>
 
         <div class="cinema-frame">
           <!-- Real HTML5 Video Element (plays local MP4s or uploaded phone/PC videos) -->
@@ -391,8 +401,8 @@
           </article>
 
           <article class="timeline-item">
-            <div class="timeline-date">Addis Ababa ↔ Arba Minch</div>
-            <h3 class="timeline-title">Stronger Than 505 Kilometers</h3>
+            <div class="timeline-date">Somalia ↔ Arba Minch</div>
+            <h3 class="timeline-title">Stronger Across the Miles</h3>
             <p class="timeline-desc">Even when cities separate our hands, every laugh on the phone and every prayer at night keeps us side by side.</p>
           </article>
 
@@ -411,7 +421,7 @@
         <span class="line"></span>
       </div>
 
-      <footer>Tahsas 21 • Forever Yours — Addis Ababa ♥ Arba Minch ✨</footer>
+      <footer>Tahsas 21 • Forever Yours — Somalia ♥ Arba Minch ✨</footer>
     </div>
   </main>
 

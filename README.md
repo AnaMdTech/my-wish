@@ -16,18 +16,21 @@ Birthday photos go in `public/photos/birthday/`:
 - `memory-03.jpg`
 - `memory-04.jpg`
 
-Anniversary photos go in `public/photos/anniversary/` with the same filenames.
-The birthday carousel and anniversary motion film use separate photo sets.
+The anniversary motion film uses the photos in `public/photos/anniversary/`:
 
-Place the anniversary videos in the project's `public/` folder:
+- `IMG_20261226_193035_448.jpg`
+- `IMG_20261226_193047_723.JPG`
 
-- `anniversary1.mp4`
-- `anniversary2.mp4`
-- `anniversary3.mp4`
+The anniversary cinema automatically loads these videos from the same folder:
+
+- `VID_20261226_193019_422.mp4`
+- `VID_20261226_193050_639.mp4`
+- `IMG_7659.MOV`
 
 The anniversary video upload button is for previewing local files; it does not
 publish those files. Files placed under `public/` are included in the production site.
-Until the photos are added, the page displays designed photo placeholders.
+If an anniversary video cannot be played, the cinema uses the anniversary photo motion
+film; missing photos are shown as designed placeholders.
 
 ## Build and deploy
 
